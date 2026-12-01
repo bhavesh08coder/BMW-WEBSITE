@@ -1,0 +1,540 @@
+\
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BMW Motors</title>
+
+    <style>
+
+        /* Style the complete webpage */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #fff8ef;
+            color: #49352a;
+        }
+
+        /* Style the showroom header */
+        header {
+            background-image: url("https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1600");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            text-align: center;
+            padding: 60px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 55px;
+        }
+
+        header p {
+            font-size: 25px;
+            margin-bottom: 0;
+        }
+
+        /* Navigation bar */
+        nav {
+            background-color: grey;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: pink;
+        }
+
+        /* Models dropdown */
+        .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 3px 8px #00000030;
+            z-index: 1;
+            text-align: left;
+            border-radius: 5px;
+        }
+
+        .dropdown-content a {
+            color: #49352a;
+            display: block;
+            padding: 12px;
+            margin: 0;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f4e4d3;
+            color: black;
+        }
+
+        .dropdown:hover .dropdown-content,
+        .dropdown:focus-within .dropdown-content {
+            display: block;
+        }
+
+        /* Main content */
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        /* Welcome section */
+        .welcome {
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* Section headings */
+        h2 {
+            color: #70452b;
+            text-align: center;
+        }
+
+        /* Models grid */
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        /* Individual model cards */
+        article {
+            background-color: white;
+            padding: 25px;
+            border: 1px solid #e2cdb8;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px #00000015;
+            overflow: hidden;
+        }
+
+        article h3 {
+            color: #70452b;
+            margin-top: 0;
+        }
+
+        /* Car images */
+        article img {
+            width: 200px;
+            height: 140px;
+            object-fit: cover;
+            float: right;
+            margin-left: 15px;
+            border-radius: 8px;
+        }
+
+        /* Car prices */
+        .price {
+            color: #9b4d20;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Information sections */
+        .info-box {
+            background-color: #f4e4d3;
+            padding: 18px;
+            margin-top: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* Services section */
+        .contact {
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Service booking form */
+        .service-form {
+            background-color: white;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 600px;
+            border: 1px solid #e2cdb8;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px #00000015;
+            text-align: left;
+        }
+
+        /* Form labels */
+        .service-form label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        /* Input fields and dropdowns */
+        .service-form input,
+        .service-form select,
+        .service-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Form buttons */
+        .service-form button {
+            background-color: #70452b;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        .service-form button:hover {
+            background-color: #49352a;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #70452b;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        /* Responsive CSS */
+        @media (max-width: 600px) {
+
+            .models-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 32px;
+            }
+
+            header p {
+                font-size: 17px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            main {
+                padding: 12px;
+            }
+
+            article img {
+                width: 120px;
+                height: 100px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Showroom header -->
+    <header>
+        <h1>BMW Motors</h1>
+        <p>Bayerische Motoren Werke</p>
+    </header>
+
+    <!-- Navigation menu -->
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <div class="dropdown">
+            <a href="#models">Models ▼</a>
+
+            <div class="dropdown-content">
+                <a href="#m5">BMW M5</a>
+                <a href="#x5">BMW X5</a>
+                <a href="#m4">BMW M4 Competition</a>
+                <a href="#i7">BMW i7 Electric</a>
+            </div>
+        </div>
+
+        <a href="#pre-owned">Pre-Owned</a>
+        <a href="#finance">Finance & Offers</a>
+        <a href="#services">Services</a>
+
+    </nav>
+
+    <!-- Main webpage content -->
+    <main>
+
+        <!-- Welcome section -->
+        <section id="home" class="welcome">
+
+            <h2>Welcome to BMW Showroom</h2>
+
+            <p>
+                Discover the latest luxury sedans, high-performance M models,
+                and all-electric vehicles.
+                Visit our showroom to experience world-class engineering
+                and personalized service.
+            </p>
+
+        </section>
+
+        <!-- Featured Models section -->
+        <section id="models">
+
+            <h2>Featured Models</h2>
+
+            <div class="models-grid">
+
+                <!-- BMW M5 -->
+                <article id="m5">
+
+                    <h3>BMW M5</h3>
+
+                    <img
+                    src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=500"
+                    alt="BMW M5 car">
+
+                    <p>
+                        Sporty elegance meets spacious rear-seat comfort
+                        with TwinPower Turbo performance.
+                    </p>
+
+                    <p class="price">Starting at ₹2.6 crore</p>
+
+                </article>
+
+                <!-- BMW X5 -->
+                <article id="x5">
+
+                    <h3>BMW X5</h3>
+
+                    <img
+                    src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=500"
+                    alt="BMW X5 SUV">
+
+                    <p>
+                        Commanding luxury SUV featuring xDrive
+                        all-wheel drive and curved panoramic display.
+                    </p>
+
+                    <p class="price">Starting at ₹96.00 Lakh</p>
+
+                </article>
+
+                <!-- BMW M4 Competition -->
+                <article id="m4">
+
+                    <h3>BMW M4 Competition</h3>
+
+                    <img
+                    src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500"
+                    alt="BMW M4 sports car">
+
+                    <p>
+                        Track-ready precision powered by a powerful
+                        M TwinPower Turbo engine.
+                    </p>
+
+                    <p class="price">Starting at ₹1.53 Crore</p>
+
+                </article>
+
+                <!-- BMW i7 Electric -->
+                <article id="i7">
+
+                    <h3>BMW i7 Electric</h3>
+
+                    <img
+                    src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=500"
+                    alt="BMW i7 electric car">
+
+                    <p>
+                        All-electric flagship luxury sedan with
+                        theatre screen entertainment and zero emissions.
+                    </p>
+
+                    <p class="price">Starting at ₹2.03 Crore</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Pre-Owned section -->
+        <section id="pre-owned" class="info-box">
+
+            <h2>BMW Premium Selection (Pre-Owned)</h2>
+
+            <p>
+                Every certified pre-owned BMW undergoes a
+                360-degree technical inspection and comes with
+                verified service history and warranty.
+            </p>
+
+        </section>
+
+        <!-- Finance section -->
+        <section id="finance" class="info-box">
+
+            <h2>Finance & Exclusive Offers</h2>
+
+            <p>
+                Flexible EMI plans, low-interest rates, and
+                customized corporate leasing options tailored
+                to your budget.
+            </p>
+
+        </section>
+
+        <!-- Services & Contact section -->
+        <section id="services" class="contact">
+
+            <h2>Showroom Services & Contact</h2>
+
+            <p>
+                <strong>Book a Test Drive or Service:</strong>
+                +91 98765 43210
+            </p>
+
+            <p>
+                <strong>Showroom Hours:</strong>
+                Mon – Sun, 9:30 AM – 8:00 PM
+            </p>
+
+            <!-- Service booking form -->
+            <h2>Book Our Services</h2>
+
+            <form class="service-form" action="#" method="post">
+
+                <!-- Customer name -->
+                <label for="customer">Customer Name:</label>
+
+                <input
+                    type="text"
+                    id="customer"
+                    name="customer"
+                    placeholder="Enter your name"
+                    required>
+
+                <!-- Email -->
+                <label for="email">Email Address:</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+
+                <!-- Service dropdown -->
+                <label for="service">Select Service:</label>
+
+                <select id="service" name="service" required>
+
+                    <option value="">-- Select Service --</option>
+                    <option value="General Service">General Service</option>
+                    <option value="Car Washing">Car Washing</option>
+                    <option value="Engine Checkup">Engine Checkup</option>
+                    <option value="Oil Change">Oil Change</option>
+                    <option value="Test Drive">Test Drive</option>
+
+                </select>
+
+                <!-- BMW model dropdown -->
+                <label for="car">Select BMW Model:</label>
+
+                <select id="car" name="car" required>
+
+                    <option value="">-- Select BMW Model --</option>
+                    <option value="BMW M5">BMW M5</option>
+                    <option value="BMW X5">BMW X5</option>
+                    <option value="BMW M4 Competition">BMW M4 Competition</option>
+                    <option value="BMW i7 Electric">BMW i7 Electric</option>
+
+                </select>
+
+                <!-- Visit date -->
+                <label for="visit">Preferred Visit Date:</label>
+
+                <input
+                    type="date"
+                    id="visit"
+                    name="visit"
+                    required>
+
+                <!-- Time dropdown -->
+                <label for="time">Preferred Time:</label>
+
+                <select id="time" name="time" required>
+
+                    <option value="">-- Select Time --</option>
+                    <option>9:30 AM - 11:00 AM</option>
+                    <option>11:00 AM - 1:00 PM</option>
+                    <option>2:00 PM - 4:00 PM</option>
+                    <option>4:00 PM - 8:00 PM</option>
+
+                </select>
+
+                <!-- Mobile number -->
+                <label for="mobile">Mobile Number:</label>
+
+                <input
+                    type="tel"
+                    id="mobile"
+                    name="mobile"
+                    placeholder="Enter mobile number"
+                    required>
+
+                <!-- Additional message -->
+                <label for="message">Additional Message:</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    placeholder="Enter your message"></textarea>
+
+                <!-- Submit and reset buttons -->
+                <button type="submit">Book Now</button>
+
+                <button type="reset">Reset</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>&copy; 2026 BMW Motors Showroom. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
